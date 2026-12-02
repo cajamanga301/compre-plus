@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compre+ | Entregas inteligentes</title>
+  <meta name="theme-color" content="#082b55">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-page="inicio" aria-label="Ir para início">
+      <span class="brand-mark">C+</span><span>Compre<span class="brand-plus">+</span></span>
+    </button>
+    <nav class="nav-desktop" aria-label="Navegação principal">
+      <button class="nav-btn active" data-page="inicio">Início</button>
+      <button class="nav-btn" data-page="produtos">Produtos</button>
+      <button class="nav-btn" data-page="encomendas">Minhas encomendas</button>
+      <button class="nav-btn" data-page="rastreamento">Rastrear</button>
+      <button class="nav-btn" data-page="suporte">Suporte</button>
+    </nav>
+    <button class="icon-btn cart-button" data-page="carrinho" aria-label="Carrinho">🛒<span id="cartCount" class="badge">0</span></button>
+  </header>
+
+  <main>
+    <section id="inicio" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">ENTREGA INTELIGENTE EM PEDRO LEOPOLDO</span>
+          <h1>Seu pedido, no seu tempo.</h1>
+          <p>Acompanhe cada etapa da entrega com segurança e agende do jeito que for melhor para você.</p>
+          <form id="trackingForm" class="tracking-form">
+            <input id="trackingCode" type="text" placeholder="Digite o código de rastreamento" value="CP-2026-0912" aria-label="Código de rastreamento">
+            <button type="submit">Acompanhar encomenda <span>→</span></button>
+          </form>
+        </div>
+        <div class="hero-visual" aria-label="Ilustração de entregador">
+          <div class="delivery-card">
+            <span class="status-dot"></span>
+            <div><small>Entrega em andamento</small><strong id="heroDistance">A 4,2 km</strong></div>
+          </div>
+          <div class="route-map"><div class="route-line"></div><div class="route-pin start">🏪</div><div class="route-pin end">⌂</div><div id="heroCar" class="hero-car">🚗</div></div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-head"><div><span class="eyebrow">ÚLTIMO PEDIDO</span><h2>Acompanhe agora</h2></div><button class="text-btn" data-page="encomendas">Ver todos →</button></div>
+        <article class="order-card" data-page="rastreamento">
+          <div class="store-logo">LZ</div>
+          <div class="order-info"><small>Loja Estilo Livre</small><strong>Calça jeans premium</strong><span>CP-2026-0912</span></div>
+          <div class="order-status"><span class="status-pill">Em transporte</span><small>Chegada hoje, 14h–16h</small></div>
+          <button class="arrow-btn" aria-label="Abrir rastreamento">→</button>
+        </article>
+      </section>
+    </section>
+
+    <section id="produtos" class="page">
+      <div class="page-heading"><div><span class="eyebrow">MARKETPLACE</span><h1>Produtos em destaque</h1></div><div class="search-wrap">🔍<input id="productSearch" type="search" placeholder="Buscar produtos"></div></div>
+      <div class="category-tabs"><button class="active" data-category="todos">Todos</button><button data-category="moda">Moda</button><button data-category="eletronicos">Eletrônicos</button><button data-category="casa">Casa</button></div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section id="encomendas" class="page">
+      <div class="page-heading"><div><span class="eyebrow">SUA COMPRA</span><h1>Minhas encomendas</h1></div></div>
+      <div class="orders-list">
+        <article class="order-card list-card" data-page="rastreamento"><div class="store-logo">EL</div><div class="order-info"><small>Loja Estilo Livre</small><strong>Calça jeans premium</strong><span>CP-2026-0912</span></div><div class="order-status"><span class="status-pill">Em transporte</span><small>Previsão: hoje, 15h20</small></div><button class="arrow-btn">→</button></article>
+        <article class="order-card list-card"><div class="store-logo violet">TA</div><div class="order-info"><small>Tech Arena</small><strong>Fone Bluetooth Pro</strong><span>CP-2026-7741</span></div><div class="order-status"><span class="status-pill delivered">Entregue</span><small>Entregue em 28/11</small></div><button class="arrow-btn">→</button></article>
+        <article class="order-card list-card"><div class="store-logo green">CH</div><div class="order-info"><small>Casa & Hora</small><strong>Jogo de panelas</strong><span>CP-2026-3308</span></div><div class="order-status"><span class="status-pill preparing">Preparando</span><small>Previsão: 06/12</small></div><button class="arrow-btn">→</button></article>
+      </div>
+    </section>
+
+    <section id="rastreamento" class="page">
+      <div class="tracking-layout">
+        <aside class="tracking-panel">
+          <button class="back-btn" data-page="encomendas">← Voltar</button>
+          <div class="tracking-title"><div><small>Pedido CP-2026-0912</small><h1>Seu pedido está a caminho</h1></div><span class="live-badge"><i></i>AO VIVO</span></div>
+          <div class="arrival-card"><div><small>Chegada estimada</small><strong id="eta">Hoje, 15h20</strong></div><div class="distance"><small>Distância restante</small><strong id="distance">4,2 km</strong></div></div>
+          <div class="progress-steps">
+            <div class="progress-step complete"><span>✓</span><div><strong>Confirmado</strong><small>Pedido confirmado pela loja</small></div></div>
+            <div class="progress-step complete"><span>✓</span><div><strong>Preparando seu produto</strong><small>Produto embalado com cuidado</small></div></div>
+            <div class="progress-step complete"><span>✓</span><div><strong>Saindo da loja</strong><small>Centro, Pedro Leopoldo</small></div></div>
+            <div class="progress-step current"><span>🚗</span><div><strong>Em rota de entrega</strong><small id="routeText">A 4,2 km do destino</small></div></div>
+            <div class="progress-step"><span>⌂</span><div><strong>Entregue</strong><small>Aguardando confirmação</small></div></div>
+          </div>
+          <button id="confirmReceive" class="primary-btn full">Confirmar recebimento</button>
+        </aside>
+        <div class="map-panel" aria-label="Mapa simulado da entrega">
+          <div class="map-grid"></div><div class="road road-a"></div><div class="road road-b"></div><div class="road road-c"></div>
+          <div class="map-label label-a">Centro</div><div class="map-label label-b">São João</div><div class="map-label label-c">Vila Nova</div>
+          <div class="map-store">🏪<span>Loja</span></div><div id="deliveryCar" class="delivery-car">🚗</div><div class="map-home">⌂<span>Você</span></div>
+          <div class="map-controls"><button id="zoomIn">+</button><button id="zoomOut">−</button></div>
+          <div class="map-distance">📍 <strong id="mapDistance">4,2 km</strong> restantes</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agendamento" class="page">
+      <div class="page-heading"><div><span class="eyebrow">PRAZER DE RECEBER</span><h1>Agendar entrega</h1></div></div>
+      <div class="schedule-layout"><div class="calendar-card"><div class="calendar-head"><button id="prevMonth">‹</button><strong id="monthName">Dezembro 2026</strong><button id="nextMonth">›</button></div><div class="weekdays"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div id="calendarGrid" class="calendar-grid"></div><div class="time-section"><strong>Horário disponível</strong><div class="time-options"><button class="active" data-time="14h–16h">14h–16h</button><button data-time="16h–18h">16h–18h</button><button data-time="18h–20h">18h–20h</button></div></div></div>
+        <aside class="schedule-summary"><span class="eyebrow">MODALIDADE</span><div class="delivery-options"><label><input type="radio" name="delivery" value="Standard" data-fee="5" checked><span><strong>Standard</strong><small>Entrega no dia escolhido</small></span><b>+ R$ 5,00</b></label><label><input type="radio" name="delivery" value="Normal" data-fee="0"><span><strong>Normal</strong><small>Sem cobrança adicional</small></span><b>Grátis</b></label><label><input type="radio" name="delivery" value="Prioritária" data-fee="12"><span><strong>Prioritária</strong><small>Entrega mais rápida</small></span><b>+ R$ 12,00</b></label></div><div class="summary-lines"><div><span>Data</span><strong id="summaryDate">09/12/2026</strong></div><div><span>Horário</span><strong id="summaryTime">14h–16h</strong></div><div><span>Modalidade</span><strong id="summaryMode">Standard</strong></div><div><span>Taxa adicional</span><strong id="summaryFee">R$ 5,00</strong></div></div><button id="confirmSchedule" class="primary-btn full">Confirmar agendamento</button></aside>
+      </div>
+    </section>
+
+    <section id="carrinho" class="page">
+      <div class="page-heading"><div><span class="eyebrow">SUA SACOLA</span><h1>Carrinho</h1></div></div>
+      <div class="checkout-layout"><div id="cartItems" class="cart-items"><div class="empty-cart">Seu carrinho está vazio.</div></div><aside id="checkoutPanel" class="checkout-panel"><h2>Resumo do pedido</h2><div class="summary-lines"><div><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div><div><span>Entrega</span><strong id="cartShipping">R$ 0,00</strong></div><div><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div></div><button id="goPayment" class="primary-btn full" disabled>Ir para pagamento</button></aside></div>
+    </section>
+
+    <section id="pagamento" class="page">
+      <div class="page-heading"><div><span class="eyebrow">CHECKOUT SEGURO</span><h1>Pagamento</h1></div></div>
+      <div class="payment-layout"><div class="payment-card"><h2>Escolha como pagar</h2><div class="payment-tabs"><button class="active" data-payment="pix">PIX</button><button data-payment="cartao">Cartão de crédito</button></div><div id="pixPanel" class="payment-panel"><div class="qr-box"><div class="qr-code" aria-label="QR Code fictício"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div><strong>Escaneie o QR Code fictício</strong><p>Pagamento de demonstração — nenhum valor será cobrado.</p><button id="payPix" class="primary-btn full">Confirmar pagamento PIX</button></div><div id="cardPanel" class="payment-panel hidden"><label>Número do cartão<input maxlength="19" placeholder="0000 0000 0000 0000"></label><div class="field-row"><label>Validade<input placeholder="MM/AA"></label><label>CVV<input maxlength="3" placeholder="123"></label></div><label>Nome no cartão<input placeholder="NOME COMPLETO"></label><button id="payCard" class="primary-btn full">Confirmar pagamento</button></div></div><aside class="checkout-panel"><h2>Resumo</h2><div id="paymentSummary" class="summary-lines"></div></aside></div>
+    </section>
+
+    <section id="suporte" class="page">
+      <div class="page-heading"><div><span class="eyebrow">CENTRAL DE AJUDA</span><h1>Suporte e reembolso</h1></div></div>
+      <div class="support-grid"><article class="support-card"><span>💬</span><h2>Falar com suporte</h2><p>Envie uma mensagem sobre sua entrega ou pedido.</p><button class="secondary-btn open-chat">Abrir atendimento</button></article><article class="support-card"><span>↩</span><h2>Solicitar reembolso</h2><p>Abra uma solicitação de devolução ou estorno.</p><button id="openRefund" class="secondary-btn">Solicitar reembolso</button></article><article class="support-card"><span>⚠</span><h2>Fazer reclamação</h2><p>Relate um problema ou atraso na entrega.</p><button id="openComplaint" class="secondary-btn">Registrar reclamação</button></article></div>
+      <div class="support-history"><h2>Histórico de segurança</h2><div class="history-item"><span>✓</span><div><strong>Dados protegidos</strong><small>Informações criptografadas em demonstração</small></div><time>Hoje</time></div><div class="history-item"><span>✓</span><div><strong>Pedido confirmado</strong><small>Loja Estilo Livre confirmou o pedido</small></div><time>09:12</time></div></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Menu móvel"><button class="active" data-page="inicio"><span>⌂</span><small>Início</small></button><button data-page="produtos"><span>▦</span><small>Produtos</small></button><button data-page="rastreamento"><span>⌖</span><small>Rastrear</small></button><button data-page="encomendas"><span>▤</span><small>Pedidos</small></button><button data-page="suporte"><span>?</span><small>Ajuda</small></button></nav>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-box"><button id="closeModal" class="modal-close">×</button><div id="modalContent"></div></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
